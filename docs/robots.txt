@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jonashedberg.github.io/RPN28x/sitemap.xml

@@ -1,6 +1,6 @@
 /* ==========================================================================
    RPN 28x — website styles
-   Shared with RPN 1xC, with the additions for the 28C and 28S at the end
+   Dark and warm, with the additions for the 28C and 28S at the end
    (black case, warm grey keys, the red SHIFT key and the green-grey LCD).
    ========================================================================== */
 
@@ -247,66 +247,6 @@ section { position: relative; }
   .hero .lead { margin-inline: auto; }
   .hero-actions, .hero-meta, .hero-models { justify-content: center; }
 }
-
-/* ---------- Calculator demo (hero) ---------- */
-
-.demo {
-  --face: linear-gradient(180deg, #e9cf8e 0%, #d3ad62 35%, #c29a4f 65%, #d7b56e 100%);
-  position: relative; border-radius: 26px; padding: 16px;
-  background: linear-gradient(180deg, #1d1d20, #0e0e10);
-  box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 1px rgba(255,255,255,.06);
-}
-.demo[data-model="15c"], .demo[data-model="16c"] {
-  --face: linear-gradient(180deg, #eef0ea 0%, #d3d6cd 35%, #c2c5bb 65%, #dadcd4 100%);
-}
-.demo-face {
-  position: relative; border-radius: 14px 14px 8px 8px; padding: 26px 28px 22px;
-  background: var(--face);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(0,0,0,.25);
-  transition: background .5s ease;
-}
-.demo-face::after { /* brushed-metal texture */
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .35;
-  background: repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, rgba(0,0,0,.035) 1px 3px);
-}
-.demo-top { display: flex; align-items: flex-start; gap: 18px; }
-.lcd-bezel {
-  position: relative; flex: 1; padding: 7px; border-radius: 8px;
-  background: linear-gradient(180deg, rgba(0,0,0,.18), rgba(255,255,255,.25));
-  box-shadow: 0 0 0 1px rgba(0,0,0,.25);
-}
-.lcd {
-  position: relative; border-radius: 4px; padding: 10px 12px 6px;
-  background: linear-gradient(180deg, #b7bda6, var(--lcd) 30%, #ccd2bc);
-  box-shadow: inset 0 2px 6px rgba(0,0,0,.35);
-}
-.lcd svg { display: block; width: 100%; height: auto; }
-.lcd .seg { fill: var(--lcd-ink); opacity: 0; }
-.lcd .seg.on { opacity: .92; }
-.lcd .ghost { fill: var(--lcd-ink); opacity: .04; }
-.annun { display: flex; gap: 14px; height: 14px; margin-top: 2px; padding-left: 4px; font: 700 10px/14px var(--font); color: var(--lcd-ink); letter-spacing: .04em; }
-.annun span { opacity: 0; transition: opacity .1s; }
-.annun span.on { opacity: .85; }
-.demo-badge { display: grid; gap: 3px; padding: 4px; border-radius: 6px; background: #111; box-shadow: 0 2px 6px rgba(0,0,0,.4); }
-.demo-badge button {
-  all: unset; cursor: pointer; font: 900 13px/1 var(--font-rounded); letter-spacing: .03em;
-  color: #111; padding: 4px 8px; border-radius: 4px; background: linear-gradient(#e6e9df, #c9cdc0); text-align: center;
-  opacity: .4; transition: opacity .2s, transform .15s;
-}
-.demo-badge button[aria-pressed="true"] { opacity: 1; }
-.demo-badge button:hover { opacity: .9; }
-.demo-badge button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.demo-badge button.gold { background: linear-gradient(#e7c46f, #c99d45); }
-.demo-body { padding: 18px 10px 6px; }
-.demo-keys { display: flex; flex-wrap: wrap; gap: 8px; min-height: 46px; align-items: center; }
-.demo-keys .key { font-size: .95rem; min-width: 2.6em; padding: .45em .7em; border-radius: 8px; transition: transform .1s, filter .1s, opacity .3s; }
-.demo-keys .key.pending { opacity: .28; }
-.demo-keys .key.press { transform: translateY(2px) scale(.96); filter: brightness(1.35); }
-.demo-keys .arrow { color: var(--muted); }
-.demo-caption { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
-.demo-caption p { margin: 0; font-size: .95rem; color: var(--text-2); }
-.demo-caption .step { font-family: var(--mono); font-size: .8rem; color: var(--muted); white-space: nowrap; }
-.demo-note { margin-top: 14px; font-size: .82rem; color: var(--muted); text-align: center; }
 
 /* ---------- Device frames ---------- */
 
@@ -684,7 +624,7 @@ kbd.shift, .key.shift { color: #fff; background: linear-gradient(#d0413c, #a8231
 kbd.k, .key.k { color: #111; background: linear-gradient(#e9e6dc, #cfcabb 60%, #b9b4a4); border-color: #2a2824; }
 .model-pill.red { color: #fff; background: linear-gradient(#d0413c, #a8231f); }
 
-/* Hero: a screenshot of the open calculator instead of the 1xC demo */
+/* Hero: a screenshot of the open calculator */
 .hero-shot { margin: 0; }
 .hero-shot .frame { transform: perspective(1600px) rotateY(-4deg); }
 .hero-shot figcaption { margin-top: 14px; font-size: .82rem; color: var(--muted); text-align: center; }
