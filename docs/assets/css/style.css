@@ -224,7 +224,7 @@ kbd.mac { background: linear-gradient(#2c2c30, #222225); font-weight: 550; min-w
     background: rgba(12, 12, 14, .97); border-bottom: 1px solid var(--line);
     display: none;
   }
-  .nav-links.open { display: flex; }
+  .nav-links.open { display: flex; max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow-y: auto; }
   .nav-links a { padding: 14px 12px; border-radius: 10px; font-size: 1.05rem; }
   /* In the phone menu, the other apps are listed under Also, always shown. */
   .nav-more-btn { width: 100%; padding: 14px 12px; border-radius: 10px; font-size: 1.05rem; pointer-events: none; }
