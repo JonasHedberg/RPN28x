@@ -194,7 +194,28 @@ kbd.mac { background: linear-gradient(#2c2c30, #222225); font-weight: 550; min-w
 }
 .nav-toggle .icon { width: 22px; height: 22px; }
 
-@media (max-width: 860px) {
+/* "Also": a menu of the other calculator apps. */
+.nav-more { position: relative; }
+.nav-more-btn {
+  display: flex; align-items: center; gap: 4px; font: inherit; color: var(--text-2); font-size: .94rem; font-weight: 500;
+  padding: 8px 12px 8px 14px; border-radius: 999px; border: 0; background: transparent; cursor: pointer;
+  transition: color .15s, background .15s;
+}
+.nav-more-btn:hover, .nav-more-btn[aria-expanded="true"] { color: var(--text); background: rgba(255,255,255,.06); }
+.nav-more-btn .icon { width: 14px; height: 14px; flex-shrink: 0; transform: rotate(90deg); transition: transform .15s; }
+.nav-more-btn[aria-expanded="true"] .icon { transform: rotate(-90deg); }
+.nav-sub {
+  position: absolute; top: calc(100% + 8px); right: 0; min-width: 230px; margin: 0; padding: 6px; list-style: none;
+  background: rgba(21, 21, 24, .98); border: 1px solid var(--line-strong); border-radius: var(--radius);
+  box-shadow: var(--shadow); display: none;
+}
+.nav-sub.open { display: block; }
+.nav-sub a { border-radius: 10px; padding: 9px 12px; color: var(--text); }
+.nav-sub small { display: block; color: var(--muted); font-size: .8rem; font-weight: 400; margin-top: 1px; }
+.brand, .nav-links a, .nav-more-btn { white-space: nowrap; }
+
+/* With seven items the bar needs the full width, so the menu button takes over below it. */
+@media (max-width: 1100px) {
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .nav-cta { display: none; }
   .nav-links {
@@ -205,6 +226,11 @@ kbd.mac { background: linear-gradient(#2c2c30, #222225); font-weight: 550; min-w
   }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 14px 12px; border-radius: 10px; font-size: 1.05rem; }
+  /* In the phone menu, the other apps are listed under Also, always shown. */
+  .nav-more-btn { width: 100%; padding: 14px 12px; border-radius: 10px; font-size: 1.05rem; pointer-events: none; }
+  .nav-more-btn .icon { display: none; }
+  .nav-sub { display: block; position: static; min-width: 0; padding: 0 0 0 14px; background: none; border: 0; box-shadow: none; }
+  .nav-sub a { padding: 10px 12px; }
 }
 
 /* ---------- Sections ---------- */

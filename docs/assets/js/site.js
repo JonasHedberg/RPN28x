@@ -53,6 +53,23 @@ const APP_STORE_URL = "https://apps.apple.com/se/app/rpn-28x/id6848662737";
     });
   }
 
+  /* ---------- "Also" menu ---------- */
+
+  // Opens on click; closes on a second click, a click elsewhere or Escape.
+  const moreBtn = $(".nav-more-btn");
+  const moreMenu = $(".nav-sub");
+  if (moreBtn && moreMenu) {
+    const setOpen = (open) => {
+      moreMenu.classList.toggle("open", open);
+      moreBtn.setAttribute("aria-expanded", String(open));
+    };
+    moreBtn.addEventListener("click", (e) => { e.stopPropagation(); setOpen(!moreMenu.classList.contains("open")); });
+    document.addEventListener("click", (e) => { if (!e.target.closest(".nav-more")) setOpen(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && moreMenu.classList.contains("open")) { setOpen(false); moreBtn.focus(); }
+    });
+  }
+
   /* ---------- Reveal on scroll ---------- */
 
   // Elements fade in once they come into view. A plain position check on
